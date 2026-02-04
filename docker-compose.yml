@@ -1,0 +1,33 @@
+version: '3.9999'  # INVALID: version doesn't exist
+
+services:
+  web:
+    build: .
+    ports:
+      - "80:80"
+      - "80:8080"  # INVALID: duplicate host port
+    environment:
+      - DB_PASSWORD=admin123  # INVALID: hardcoded password
+      - API_KEY=sk-live-secret  # INVALID: hardcoded key
+    volumes:
+      - /:/host  # INVALID: mounting entire host filesystem
+      - ./:/app:rw
+    privileged: true  # INVALID: security risk
+    network_mode: host  # INVALID: security risk
+    cap_add:
+      - ALL  # INVALID: all capabilities
+    security_opt:
+      - seccomp:unconfined  # INVALID: disabled seccomp
+    
+  db:
+    image: postgres:999  # INVALID: version doesn't exist
+    environment:
+      POSTGRES_PASSWORD: password  # INVALID: weak password
+    ports:
+      - "5432:5432"  # INVALID: exposing DB to host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # INVALID: docker socket mount
+
+  redis:
+    image: redis:latest  # INVALID: using latest tag
+    command: redis-server --requirepass ""  # INVALID: empty password

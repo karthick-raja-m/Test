@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: insecure-pod
+spec:
+  hostNetwork: true  # INVALID: host network access
+  hostPID: true  # INVALID: host PID namespace
+  hostIPC: true  # INVALID: host IPC namespace
+  containers:
+  - name: app
+    image: myapp:latest  # INVALID: using latest tag
+    securityContext:
+      privileged: true  # INVALID: privileged container
+      runAsUser: 0  # INVALID: running as root
+      allowPrivilegeEscalation: true  # INVALID
+      readOnlyRootFilesystem: false  # INVALID
+    env:
+    - name: DB_PASSWORD
+      value: "admin123"  # INVALID: hardcoded secret
+    - name: API_KEY
+      value: "sk-live-1234567890"  # INVALID: hardcoded
+    volumeMounts:
+    - name: host-root
+      mountPath: /host
+    - name: docker-sock
+      mountPath: /var/run/docker.sock  # INVALID: docker socket
+  volumes:
+  - name: host-root
+    hostPath:
+      path: /  # INVALID: mounting host root
+  - name: docker-sock
+    hostPath:
+      path: /var/run/docker.sock
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: admin-sa
+automountServiceAccountToken: true  # INVALID: auto-mount token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: admin-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin  # INVALID: cluster-admin binding
+subjects:
+- kind: ServiceAccount
+  name: admin-sa
+  namespace: default

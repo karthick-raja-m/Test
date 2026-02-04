@@ -1,0 +1,26 @@
+{
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "username": "admin",
+    "password": "SuperSecret123!",
+    "name": "production_db"
+  },
+  "api": {
+    "key": "sk-live-abcdef1234567890",
+    "secret": "whsec_1234567890abcdef",
+    "stripe_key": "sk_live_1234567890",
+    "aws_access_key": "AKIAIOSFODNN7EXAMPLE",
+    "aws_secret_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+  },
+  "oauth": {
+    "google_client_secret": "GOCSPX-1234567890",
+    "github_token": "ghp_1234567890abcdef"
+  },
+  "jwt": {
+    "secret": "my-super-secret-jwt-key-12345"
+  },
+  "debug": true,
+  "log_level": "debug",
+  "ssl_verify": false
+}
