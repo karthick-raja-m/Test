@@ -1,6 +1,10 @@
+:root { --primary: #2563eb; --bg: #f8fafc; --text: #1e293b; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; line-height: 1.6; padding: 20px; }
-nav { margin-bottom: 20px; }
-nav a { margin-right: 15px; text-decoration: none; color: #0066cc; }
+body { font-family: system-ui, sans-serif; line-height: 1.6; background: var(--bg); color: var(--text); }
+header { background: var(--primary); padding: 1rem 2rem; }
+nav a { margin-right: 1rem; text-decoration: none; color: white; font-weight: 500; }
 nav a:hover { text-decoration: underline; }
-h1 { margin-bottom: 10px; }
+main { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 1rem; color: var(--primary); }
+.card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1rem; }
+footer { text-align: center; padding: 2rem; color: #64748b; font-size: 0.875rem; }
