@@ -1,6 +1,47 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; line-height: 1.6; padding: 20px; }
-nav { margin-bottom: 20px; }
-nav a { margin-right: 15px; text-decoration: none; color: #0066cc; }
-nav a:hover { text-decoration: underline; }
-h1 { margin-bottom: 10px; }
+/* INVALID: Syntax errors and bad practices */
+
+* { margin: 0; padding: 0; box-sizing: border-box }  /* Missing semicolon */
+
+body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    color: #zzzzzz; /* INVALID: not a valid hex color */
+    background: rgb(300, 400, 500); /* INVALID: RGB values out of range */
+}
+
+nav {
+    margin-bottom: 20px
+    display: flex; /* INVALID: missing semicolon above breaks this */
+}
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #0066cc;
+    font-size: 20xp; /* INVALID: typo in unit */
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 2rm; /* INVALID: typo in unit */
+}
+
+.card {
+    padding: 1.5rem;
+    border-radius: -8px; /* INVALID: negative border-radius */
+    opacity: 2; /* INVALID: opacity > 1 */
+    z-index: abc; /* INVALID: non-numeric z-index */
+}
+
+.nonexistent-element { /* INVALID: selector targets nothing */
+    display: block;
+}
+
+@media screen and (min-width: abc) { /* INVALID: non-numeric media query */
+    body { padding: 40px; }
+}
+
+.broken::befroe { /* INVALID: typo in pseudo-element */
+    content: "";
+}

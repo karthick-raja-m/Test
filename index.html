@@ -4,17 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css"> <!-- INVALID: wrong filename -->
+    <link rel="stylesheet" href="nonexistent.css"> <!-- INVALID: file doesn't exist -->
+    <script src="app.js"></script> <!-- INVALID: file doesn't exist -->
 </head>
 <body>
     <nav>
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
+        <a href="pricing.html">Pricing</a> <!-- INVALID: page doesn't exist -->
+        <a href="blog.html">Blog</a> <!-- INVALID: page doesn't exist -->
     </nav>
     <main>
         <h1>Welcome</h1>
         <p>This is a simple static site.</p>
+        <img src="hero.png" alt="Hero"> <!-- INVALID: image doesn't exist -->
+        <div class="undefined-class"> <!-- INVALID: class not in CSS -->
+            <p>Some content</p>
+        </div>
+        <a href="mailto:">Contact Us</a> <!-- INVALID: empty mailto -->
+        <a href="#">Click here</a> <!-- Poor practice: empty href -->
     </main>
+    <script>
+        // INVALID: syntax error
+        const x = {
+            name: "test"
+            age: 25
+        };
+        console.log(undefinedVar); // INVALID: undefined variable
+    </script>
 </body>
 </html>

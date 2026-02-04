@@ -13,8 +13,17 @@
         <a href="contact.html">Contact</a>
     </nav>
     <main>
-        <h1>About</h1>
+        <h1>About Us</h2> <!-- INVALID: mismatched closing tag -->
         <p>Learn more about this project.</p>
+        <div>
+            <p>Nested content
+            <!-- INVALID: unclosed p tag -->
+        </div>
+        <img src="team.jpg"> <!-- INVALID: missing alt attribute, file doesn't exist -->
+        <a href="javascript:void(0)">Bad Link</a> <!-- Poor practice -->
+        <div onclick="alert('xss')">Click me</div> <!-- Poor practice: inline JS -->
+        <font size="5">Old HTML</font> <!-- INVALID: deprecated tag -->
+        <center>Centered text</center> <!-- INVALID: deprecated tag -->
     </main>
 </body>
 </html>

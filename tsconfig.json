@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "target": "ES2099",
+        "module": "commonjs123",
+        "strict": "yes",
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "esModuleInterop": 1,
+        "skipLibCheck": "true",
+        "forceConsistentCasingInFileNames": true
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules"]
+    "invalid": "trailing comma issue"
+}

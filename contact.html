@@ -14,7 +14,19 @@
     </nav>
     <main>
         <h1>Contact</h1>
-        <p>Get in touch with us.</p>
+        <form action="" method="POST"> <!-- INVALID: empty action -->
+            <input type="email" name="email"> <!-- Missing label -->
+            <input type="text" name="phone" pattern="[invalid"> <!-- INVALID: broken regex -->
+            <input type="number" min="10" max="5" value="7"> <!-- INVALID: min > max -->
+            <select>
+                <option value="">Select</option>
+                <option value="1" selected>One</option>
+                <option value="2" selected>Two</option> <!-- INVALID: multiple selected -->
+            </select>
+            <button type="submit" disabled>Submit</button> <!-- Poor UX: disabled submit -->
+        </form>
+        <iframe src="http://example.com"></iframe> <!-- Mixed content if on HTTPS -->
+        <a href="tel:">Call Us</a> <!-- INVALID: empty tel -->
     </main>
 </body>
 </html>

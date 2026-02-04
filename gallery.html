@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gallery.css"> <!-- INVALID: doesn't exist -->
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+    <main>
+        <h1>Gallery</h1>
+        <div class="gallery">
+            <img src="img1.jpg"> <!-- INVALID: no alt, file missing -->
+            <img src="img2.jpg"> <!-- INVALID: no alt, file missing -->
+            <img src="img3.jpg"> <!-- INVALID: no alt, file missing -->
+            <img src="img4.jpg" alt=""> <!-- INVALID: empty alt for meaningful image -->
+            <img src="data:image/png;base64,INVALIDBASE64DATA"> <!-- INVALID: bad base64 -->
+        </div>
+        <video src="video.mp4" autoplay> <!-- INVALID: file missing, autoplay without muted -->
+            No fallback text <!-- Poor practice -->
+        </video>
+        <audio src="audio.mp3"></audio> <!-- INVALID: file missing -->
+    </main>
+</body>
+</html>
