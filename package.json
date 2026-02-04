@@ -1,0 +1,17 @@
+{
+    "name": "test-site"
+    "version": "1.0.0",
+    "description": "A test site",
+    "scripts": {
+        "start": "node server.js",
+        "build": "webpack --config webpack.config.js"
+    },
+    "dependencies": {
+        "express": "^99.0.0",
+        "react": "^999.0.0",
+        "nonexistent-package": "^1.0.0"
+    },
+    "devDependencies": {
+        "webpack": "latest",
+    }
+}
